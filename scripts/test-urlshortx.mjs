@@ -2,6 +2,7 @@
 //   node scripts/test-urlshortx.mjs
 
 process.env.PASSLINK_URLSHORTX_STEP_MS = "0";
+process.env.PASSLINK_URLSHORTX_FINAL_MS = "0";
 
 import {
   extractForwardForm,
@@ -38,10 +39,15 @@ assert(!fields.ad_form_data, "arm form is not the security form");
 assert(isVpnInterstitial("<title>Access Denied</title><p>we detected the use of a proxy or VPN</p>"), "vpn interstitial");
 assert(!isVpnInterstitial("<title>Access Denied</title><p>nope</p>"), "other 403 is not the refresh page");
 assert(urlshortxStepDwellMs("<title>Step 2 of 4</title>") === 0, "test dwell override");
+assert(
+  urlshortxStepDwellMs('<form id="fwd" action="https://hindisink.com/q7m4go.php" method="post"></form>') === 0,
+  "final seal page uses PASSLINK_URLSHORTX_FINAL_MS",
+);
 delete process.env.PASSLINK_URLSHORTX_STEP_MS;
 assert(urlshortxStepDwellMs("<title>Step 2 of 4 · LinkShortX</title>") === 10000, "step pages dwell");
 assert(urlshortxStepDwellMs("<title>Loading…</title><input name=\"clickarlink\">") === 0, "loading page does not dwell");
 process.env.PASSLINK_URLSHORTX_STEP_MS = "0";
+process.env.PASSLINK_URLSHORTX_FINAL_MS = "0";
 
 const fwd = extractForwardForm(
   '<form id="fwd" action="/airtel/"><input name="rtgsafelink" value="abc"></form>',

@@ -138,8 +138,12 @@ app.post("/api/telegram", async (req, res) => {
   if (!telegramConfigured()) {
     return res.status(500).end("TELEGRAM_BOT_TOKEN not configured");
   }
+  // The homelab bot long-polls, so this route is only for webhook mode. Never
+  // accept an unauthenticated update: with the site public, anyone could forge
+  // one "from" an admin chat ID.
   const secret = getWebhookSecret();
-  if (secret && req.get("x-telegram-bot-api-secret-token") !== secret) {
+  if (!secret) return res.status(404).end("not found");
+  if (req.get("x-telegram-bot-api-secret-token") !== secret) {
     return res.status(401).end("unauthorized");
   }
   // Process the update BEFORE responding. On scale-to-zero / auto-sleep hosts

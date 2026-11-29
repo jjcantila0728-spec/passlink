@@ -9,9 +9,11 @@ services:
     environment:
       NODE_ENV: production
       PORT: "3000"
+      TELEGRAM_COUNTDOWN_SECONDS: "0"
     ports:
-      # LAN-only web UI. The bot itself needs no inbound port — it polls out.
-      - "3000:3000"
+      # LAN-only web UI, bound to the host IP like the other stacks rather than
+      # all interfaces. The bot needs no inbound port at all — it polls out.
+      - "10.0.0.60:3000:3000"
     logging:
       driver: json-file
       options:

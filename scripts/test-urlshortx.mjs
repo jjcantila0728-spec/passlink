@@ -44,7 +44,7 @@ assert(
   "final seal page uses PASSLINK_URLSHORTX_FINAL_MS",
 );
 delete process.env.PASSLINK_URLSHORTX_STEP_MS;
-assert(urlshortxStepDwellMs("<title>Step 2 of 4 · LinkShortX</title>") === 10000, "step pages dwell");
+assert(urlshortxStepDwellMs("<title>Step 2 of 4 · LinkShortX</title>") === 9700, "step pages dwell (fast default)");
 assert(urlshortxStepDwellMs("<title>Loading…</title><input name=\"clickarlink\">") === 0, "loading page does not dwell");
 process.env.PASSLINK_URLSHORTX_STEP_MS = "0";
 process.env.PASSLINK_URLSHORTX_FINAL_MS = "0";
